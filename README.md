@@ -12,6 +12,21 @@ A browser-based neurology murder mystery, hosted on GitHub Pages. Players inspec
 
 Reference and Notes open from the side of the screen. Notes save on the player's device. Checkpoints keep separate ungraded snapshots and local drafts, and log saved revisions. Existing submitted rankings and assignments remain valid. The pre-suspect top five and final culprit choice stay locked. Debug mode bypasses progression requirements; it does not submit answers or complete missing decisions.
 
+## Illustrated story and printing
+
+The Blackwater Neurology Retreat brings six neurologists to an isolated house to settle a disputed neurological outcomes study and teaching partnership. A storm washes out the road; the department chair is found dead before breakfast.
+
+Each culprit clue opens with a narrative sheet: the study, the muddy path, the records shed, the discarded phone, and the medicine bottle. A guest briefing introduces the suspect investigation. Each neurologist has a background in research, governance, education, training, service coordination, or bursary funding. The full motive appears after the final culprit choice.
+
+- [Print-ready player PDF](Player_Story_Packet.pdf) — 12 illustrated pages; hand out chapters as their clues are reached.
+- [Printable HTML](story-print.html) — print all sheets or use the individual chapter link in the game.
+- [Editable Markdown](story/) — the source for both the app and print layout.
+- [Facilitator guide — solution spoilers](story/FACILITATOR-GUIDE.md) — motive, chronology, guest stakes, and running notes. Keep separate from player handouts.
+
+Edit the numbered Markdown files in `story/`, keeping their front matter IDs, clue names, and image paths. Run `npm run build:story` to refresh `story-data.js` and `story-print.html`; the Pages build does this automatically. Local SVG illustrations can be regenerated with `python scripts/illustrate-story.py`. The player packet excludes the ending and facilitator guide.
+
+To refresh the committed PDF, run `python scripts/export-story-pdf.py` with Python Playwright and Chromium available. Otherwise open the generated HTML and use **Print / Save as PDF**. Commit the updated PDF alongside the Markdown changes. The individual in-game print links show only that chapter so later discoveries stay out of early handouts. Run `npm run build:pages` then `python tests/story.browser.py` for optional offline desktop/mobile browser checks (Python Playwright and Chromium required). No live logs are sent by that check.
+
 ## Deploy with GitHub Pages
 
 The game now targets GitHub Pages. `.github/workflows/pages.yml` installs dependencies, runs tests, compiles the committed Excel approvals, and deploys a browser-only `_site/` artifact on pushes to `main` or a manual workflow run.

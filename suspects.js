@@ -53,6 +53,7 @@ function renderSectionNav(){
 }
 function renderSuspects(){
   $('#clueNav').hidden=true;
+  if(showStoryBefore(storySheet('suspects')))return;
   const set=suspectSet();
   const people=set.people.filter(p=>p.observable!==false);
   const person=people.find(p=>p.id===state.suspectPerson)||people[0];
@@ -66,9 +67,10 @@ function renderSuspects(){
   const complete=setSteps.filter(s=>stepStatus(s).complete).length;
   const next=people[people.indexOf(person)+1];
   $('#roundContent').innerHTML=`
-    <div class="suspect-set-head"><nav class="clue-set-nav" aria-label="Suspect clue sets">${config.suspectSets.map(clue=>{const group=steps.filter(s=>s.setId===clue.id),first=group[0],label=esc(clue.label||clue.title);return isStepUnlocked(first.id)?`<a class="section-link ${clue.id===set.id?'selected':''}" href="${first.route}">${label} ${milestoneBadge(groupStatus(group))}</a>`:`<span class="section-link nav-locked" aria-disabled="true">${label} · Locked</span>`}).join('')}</nav><span class="eyebrow">SUSPECT CLUES</span><h2 class="section-title">${esc(set.title)}</h2><p class="section-copy">${esc(set.description)}</p></div>
+    <div class="suspect-set-head"><nav class="clue-set-nav" aria-label="Suspect clue sets">${config.suspectSets.map(clue=>{const group=steps.filter(s=>s.setId===clue.id),first=group[0],label=esc(clue.label||clue.title);return isStepUnlocked(first.id)?`<a class="section-link ${clue.id===set.id?'selected':''}" href="${first.route}">${label} ${milestoneBadge(groupStatus(group))}</a>`:`<span class="section-link nav-locked" aria-disabled="true">${label} · Locked</span>`}).join('')}</nav><button type="button" class="text-button story-reopen" id="reopenSuspectStory">Read the investigation briefing</button><span class="eyebrow">SUSPECT CLUES</span><h2 class="section-title">${esc(set.title)}</h2><p class="section-copy">${esc(set.description)}</p></div>
     <nav class="person-nav" aria-label="People in this clue">${people.map(p=>{const step=setSteps.find(s=>s.personId===p.id),label=`<b>${personFace(p)}${esc(p.name)} ${milestoneBadge(stepStatus(step))}</b>`;return isStepUnlocked(step.id)?`<a href="${step.route}" class="person-link ${p.id===person.id?'selected':''}">${label}</a>`:`<span class="person-link nav-locked" aria-disabled="true">${label}<span>Locked</span></span>`}).join('')}</nav>
     <div class="person-heading"><div class="person-identity">${personFace(person)}<h3>${esc(person.name)}</h3></div><span class="small-status">${complete}/${people.length} complete</span></div>
+    ${guestBackground(person.id)}
     ${set.video?renderVideoEvidence(set):set.emails?renderEmailEvidence(set,person):`<figure class="reception-gallery card ${set.id==='interview-notes'?'document-gallery':''}">
       <a href="${image.src}" target="_blank" rel="noopener" aria-label="Open photograph ${photo+1} at full size"><img class="reception-main" src="${image.src}" alt="${esc(image.alt)}" width="${image.width||1536}" height="${image.height||1024}" fetchpriority="high"></a>
       <figcaption><span>${set.photos.length>1?`Photo ${photo+1} of ${set.photos.length}`:'Evidence'} · ${esc(image.title)}</span><button type="button" class="text-button" id="zoomPhoto">Enlarge ↗</button></figcaption>
@@ -79,6 +81,7 @@ function renderSuspects(){
     ${renderFlowNext(current)}
     ${set.emails||set.video?'':`<dialog id="photoDialog" class="photo-dialog"><div class="dialog-bar"><span>Photo ${photo+1} · ${esc(image.title)}</span><button type="button" id="closePhoto" aria-label="Close enlarged photograph">Close ×</button></div><div class="zoom-scroll"><img src="${image.src}" alt="${esc(image.alt)}" width="${image.width||1536}" height="${image.height||1024}"></div><p>Scroll to inspect the full photograph. You can also <a href="${image.src}" target="_blank" rel="noopener">open the original</a>.</p></dialog>`}`;
   save();
+  $('#reopenSuspectStory').onclick=()=>reopenStory('suspects');
   $$('[data-photo]').forEach(b=>b.onclick=()=>{selectedGalleryPhoto=+b.dataset.photo;render()});
   state.flow=state.flow||{};
   const flowId='suspect-'+set.id+'-'+person.id;

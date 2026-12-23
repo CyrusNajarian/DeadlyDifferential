@@ -1,9 +1,9 @@
 window.CASE_CONFIG={
   "title": "Deadly Differential",
-  "caseLabel": "Case 01 · Department Retreat",
+  "caseLabel": "Case 01 · Blackwater Neurology Retreat",
   "openingHeadline": "The retreat is over. The investigation begins.",
-  "openingDescription": "The department chair has been found dead. The evidence suggests the killer left more than fingerprints behind.",
-  "playerInstructions": "Translate everyday observations into neurologic signs. Build a differential. Identify the culprit, diagnosis, and localization.",
+  "openingDescription": "A storm has trapped six neurologists at Blackwater House. By dawn, their department chair is dead. Read the scene, follow the evidence, and find who never made it home.",
+  "playerInstructions": "Read each scene, translate observations into neurologic signs, and revise your differential. Diagnose the six guests, then choose the culprit.",
   "revealThreshold": 2,
   "clues": [
     {
@@ -1815,10 +1815,10 @@ window.CASE_CONFIG={
           "title": "Record Review",
           "revealThreshold": 2,
           "media": {
-            "type": "none",
-            "src": "",
-            "alt": "",
-            "caption": ""
+            "type": "image",
+            "src": "assets/culprit/prednisone-bottle.svg",
+            "alt": "Damaged prescription bottle with PREDNISONE readable; patient and dispensing details are illegible.",
+            "caption": "Bottle recovered beside the records shed drain"
           },
           "questions": [
             {

@@ -7,5 +7,10 @@ for(const file of ['index.html','setup.html'])for(const m of fs.readFileSync(pat
 }
 for(const privatePath of ['netlify','logging','.git','node_modules','tests','scripts','README.md'])assert(!fs.existsSync(path.join(output,privatePath)));
 assert(fs.existsSync(path.join(output,'.nojekyll')));
+assert(fs.existsSync(path.join(output,'Player_Story_Packet.pdf')));
+assert(fs.existsSync(path.join(output,'story/01-the-study.md')));
+assert(!fs.existsSync(path.join(output,'story/FACILITATOR-GUIDE.md')));
+assert(!fs.existsSync(path.join(output,'story/13-after-the-lock.md')));
+for(const sheet of require('../scripts/build-story.cjs').buildStory().sheets){assert(fs.existsSync(path.join(output,sheet.image)));}
 assert(fs.readFileSync(path.join(output,'case-config.js'),'utf8').includes('answerMatrixVersion'));
 console.log('PASS: Pages artifact builds the Excel defaults, supports repository-relative links and excludes server/development files.');
