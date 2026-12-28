@@ -16,14 +16,16 @@ Reference and Notes open from the side of the screen. Notes save on the player's
 
 The Blackwater Neurology Retreat brings six neurologists to an isolated house to settle a disputed neurological outcomes study and teaching partnership. A storm washes out the road; the department chair is found dead before breakfast.
 
-Each culprit clue opens with a narrative sheet: the study, the muddy path, the records shed, the discarded phone, and the medicine bottle. A guest briefing introduces the suspect investigation. Each neurologist has a background in research, governance, education, training, service coordination, or bursary funding. The full motive appears after the final culprit choice.
+**Story mode**, beside Debug mode, defaults to Off and saves its setting on the device. Switch it on to show read-aloud story sheets, guest backgrounds, and the post-lock story ending. The game is self-guided: any player can read the current sheet aloud, and the app supplies the next clue and final reveal. Turning the story off keeps the clinical investigation and grading available.
 
-- [Print-ready player PDF](Player_Story_Packet.pdf) — 12 illustrated pages; hand out chapters as their clues are reached.
+With Story mode on, each culprit clue opens with a narrative sheet: the study, the muddy path, the records shed, the discarded phone, and the medicine bottle. A guest briefing introduces the suspect investigation. Each neurologist has a background in research, governance, education, training, service coordination, or bursary funding. The full motive appears after the final culprit choice.
+
+- [Print-ready player PDF](Player_Story_Packet.pdf) — 12 illustrated pages; read chapters aloud as their clues are reached.
 - [Printable HTML](story-print.html) — print all sheets or use the individual chapter link in the game.
 - [Editable Markdown](story/) — the source for both the app and print layout.
-- [Facilitator guide — solution spoilers](story/FACILITATOR-GUIDE.md) — motive, chronology, guest stakes, and running notes. Keep separate from player handouts.
+- [Story design notes — solution spoilers](story/AUTHOR-NOTES.md) — author reference for motive, chronology, and guest stakes; not required for play.
 
-Edit the numbered Markdown files in `story/`, keeping their front matter IDs, clue names, and image paths. Run `npm run build:story` to refresh `story-data.js` and `story-print.html`; the Pages build does this automatically. Local SVG illustrations can be regenerated with `python scripts/illustrate-story.py`. The player packet excludes the ending and facilitator guide.
+Edit the numbered Markdown files in `story/`, keeping their front matter IDs, clue names, and image paths. Run `npm run build:story` to refresh `story-data.js` and `story-print.html`; the Pages build does this automatically. Local SVG illustrations can be regenerated with `python scripts/illustrate-story.py`. The player packet excludes the ending and author notes.
 
 To refresh the committed PDF, run `python scripts/export-story-pdf.py` with Python Playwright and Chromium available. Otherwise open the generated HTML and use **Print / Save as PDF**. Commit the updated PDF alongside the Markdown changes. The individual in-game print links show only that chapter so later discoveries stay out of early handouts. Run `npm run build:pages` then `python tests/story.browser.py` for optional offline desktop/mobile browser checks (Python Playwright and Chromium required). No live logs are sent by that check.
 

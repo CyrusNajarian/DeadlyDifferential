@@ -5,7 +5,7 @@ import base64,mimetypes,re,shutil,subprocess
 root=Path(__file__).resolve().parents[1]
 subprocess.run(['node','scripts/build-story.cjs'],cwd=root,check=True)
 html=(root/'story-print.html').read_text()
-html=html.replace('<link rel="stylesheet" href="story.css?v=46">','<style>'+(root/'story.css').read_text()+'</style>')
+html=html.replace('<link rel="stylesheet" href="story.css?v=47">','<style>'+(root/'story.css').read_text()+'</style>')
 html=re.sub(r'<script[^>]*>.*?</script>','',html,flags=re.S)
 def embed(match):
     name=match.group(1)

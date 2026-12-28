@@ -2,15 +2,15 @@
 id: voicemail
 kind: culprit
 clue: The Voicemail
-kicker: Chapter IV · A voice before daylight
+kicker: Read aloud · Chapter IV · A voice before daylight
 ---
 # Messages nobody deleted
 
 ![A recovered phone in an evidence tray beside a rain-streaked office window.](../assets/story/discarded-phone.svg)
 
-The phone turns up behind a stack of empty folders beneath the shed’s desk.
+An officer calls you back to the shed. Behind a stack of empty folders beneath the desk, you see the edge of a phone.
 
-Its case is wet along one edge. The glass is cracked, but a technician can recover the saved messages. Vale had kept four voicemails from an unidentified caller, received on different mornings. The sequence reaches back before the retreat. These are not four calls made during a single struggle.
+The officer photographs it before lifting it free. Its case is wet along one edge. The glass is cracked, but a technician can recover the saved messages. Vale had kept four voicemails from an unidentified caller, received on different mornings. The sequence reaches back before the retreat. These are not four calls made during a single struggle.
 
 The last message was received before his death, again in the early morning. Whoever spoke to him had been trying to reach him for some time.
 

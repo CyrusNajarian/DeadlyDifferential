@@ -91,6 +91,8 @@ async function initialize(){
  if(migration.changed)save();
  document.title=config.title||'Deadly Differential';$('.brand span:last-child').textContent=(config.title||'Deadly Differential').toUpperCase();$('#caseLabel').textContent=config.caseLabel||'CASE 01 · DEPARTMENT RETREAT';$('#openingHeadline').textContent=config.openingHeadline||'The retreat is over. The investigation begins.';$('#openingDescription').textContent=config.openingDescription||'';$('#playerInstructions').textContent=config.playerInstructions||'';
  initReferencePanel();initNotesPanel();
+ syncStoryMode();
+ $('#storyButton').onclick=()=>setStoryMode(!storyModeEnabled());
  $('#exportLogs').onclick=()=>DDLog.download();
  $('#retryLogs').onclick=()=>DDLog.flush();
  $('#debugButton').onclick=()=>{debugMode=!debugMode;$('#debugButton').setAttribute('aria-pressed',String(debugMode));$('#debugButton').textContent=`Debug mode: ${debugMode?'On':'Off'}`;if(state.team||state.section==='reference')render();toast(debugMode?'Debug mode on · requirements bypassed':'Debug mode off · requirements restored')};

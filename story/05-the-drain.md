@@ -2,13 +2,13 @@
 id: medication
 kind: culprit
 clue: Medication
-kicker: Chapter V · The last sweep
+kicker: Read aloud · Chapter V · The last sweep
 ---
 # Something small in the leaves
 
 ![A damaged medicine bottle caught beside leaves at the shed’s rainwater drain.](../assets/story/discarded-bottle.svg)
 
-By the time the search team reaches the gutter, the clouds have begun to break.
+You hear your name called from the far side of the shed. By the gutter, an officer is crouching beside the drain. Above you, the clouds have begun to break.
 
 A strip of pale sunlight falls across the shed wall. Beneath it, leaves and grit have collected against a drain. An officer notices orange plastic between the stones.
 

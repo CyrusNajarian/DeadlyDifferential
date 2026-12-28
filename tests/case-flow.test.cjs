@@ -36,7 +36,7 @@ const context = {
     querySelectorAll(selector) { return selector === '[data-notes-open]' ? [notesTrigger] : [referenceTrigger]; },
     addEventListener() {}
   },
-  state: { team: 'QA', section: 'culprit', clue: 0, stage: 0, flow: {}, notes: 'Existing notes' },
+  state: { storyEnabled:true, team: 'QA', section: 'culprit', clue: 0, stage: 0, flow: {}, notes: 'Existing notes' },
   config: null, location: { hash: '' }, history: { replaceState() {} }, debugMode: false,
   DDLog: { event: (kind, data) => events.push({ kind, ...data }), screen() {} },
   save() {}, render() {}, toast() {}, mediaCard: media => media ? `<img src="${media.src}">` : '', $,

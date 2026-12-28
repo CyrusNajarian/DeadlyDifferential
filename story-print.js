@@ -1,4 +1,4 @@
-/* A chapter URL prints just that chapter; the unfiltered packet is for the host. */
+/* A chapter URL prints just that chapter; the unfiltered packet contains all player scenes. */
 const selectedStory=new URLSearchParams(location.search).get('sheet');
 if(selectedStory){
  const selected=document.getElementById(selectedStory);

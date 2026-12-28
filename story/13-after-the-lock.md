@@ -1,7 +1,7 @@
 ---
 id: ending
 kind: ending
-kicker: Case closed · The reason for the meeting
+kicker: Read aloud · Case closed · The reason for the meeting
 ---
 # What was worth hiding
 

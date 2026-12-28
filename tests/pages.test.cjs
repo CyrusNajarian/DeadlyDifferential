@@ -9,7 +9,7 @@ for(const privatePath of ['netlify','logging','.git','node_modules','tests','scr
 assert(fs.existsSync(path.join(output,'.nojekyll')));
 assert(fs.existsSync(path.join(output,'Player_Story_Packet.pdf')));
 assert(fs.existsSync(path.join(output,'story/01-the-study.md')));
-assert(!fs.existsSync(path.join(output,'story/FACILITATOR-GUIDE.md')));
+assert(!fs.existsSync(path.join(output,'story/AUTHOR-NOTES.md')));
 assert(!fs.existsSync(path.join(output,'story/13-after-the-lock.md')));
 for(const sheet of require('../scripts/build-story.cjs').buildStory().sheets){assert(fs.existsSync(path.join(output,sheet.image)));}
 assert(fs.readFileSync(path.join(output,'case-config.js'),'utf8').includes('answerMatrixVersion'));

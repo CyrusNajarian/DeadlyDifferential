@@ -1,6 +1,6 @@
-# Facilitator guide — contains the solution
+# Story design notes — contains the solution
 
-Do not distribute this page or the ending to players before the culprit choice is locked.
+Author reference only. The game is self-guided: one of the players can read each unlocked story sheet aloud. The app reveals the ending after the culprit choice is locked. These notes are not part of play.
 
 ## Premise and motive
 
@@ -13,9 +13,9 @@ This is a fictional narrative added to the existing clinical puzzle. The physica
 ## Timeline
 
 - Before the retreat: Silver’s grant deception; disputed licensing, protocol amendments, staffing promises and bursary transfers; four saved early-morning voicemails on different dates. Keep their exact timestamps as heard in the existing recording.
-- Previous evening: six neurologists arrive. Vale announces the review will be circulated after breakfast. A severe storm washes out the only vehicle road. Staff secure the gates; guests remain overnight.
+- Previous evening: six neurologists arrive. Vale announces the review will be circulated after breakfast. A severe storm washes out the only vehicle road. The guests move their cars and close the gates. No facility staff stay overnight; the six guests and Vale are the only people on the property.
 - Before dawn: rain eases. Silver confronts and kills Vale, takes his phone and key, crosses to the records shed, fails at the safe, drops the key and conceals the phone. The bottle ends up near the drain; the scene alone does not establish how or who left it.
-- Dawn: body found; scene and muddy tracks photographed before contamination. Staff movements checked. Guests asked to remain.
+- Morning: the retreat members notice Vale through the study doorway and call the detective. They wait outside as instructed. The detective arrives on foot across the flooded approach and is the first to enter the study. Responding officers photograph the scene and tracks afterward.
 - Later that day: emergency access permits removal of the body; the preliminary examination report arrives while detectives continue the scene investigation. The story does not require a completed autopsy within minutes or an ambulance driving through the overnight flood.
 - Investigation: examiner’s report → sheltered muddy path → shed safe and dropped key → recovered phone and dated voicemails → damaged prednisone bottle → suspect records → diagnosis assignment → culprit choice.
 - After lock: the review’s underlying records corroborate Silver’s deception. Read the ending.
@@ -33,12 +33,12 @@ This is a fictional narrative added to the existing clinical puzzle. The physica
 
 The motives are contextual red herrings. Do not invent extra weakness, handedness, dosing, symptom progression or guilty behaviour in an improvised interview. Keep the clinical answer matrix unchanged.
 
-## Run and print
+## Self-guided reading and printing
 
-The five numbered culprit chapters appear before their matching clues. “Inspect the evidence” marks that sheet read on the device. Players can reopen it from the clue page. Reading does not award answers or skip requirements. Existing completed clues do not become locked again.
+Story mode is optional and defaults to Off. The switch beside Debug mode shows or hides the entire story layer without changing medical requirements. With Story mode On, the five numbered culprit chapters appear before their matching clues. Any player can read a sheet aloud; no facilitator is needed. “Inspect the evidence” marks that sheet read on the device. Players can reopen it from the clue page. Reading does not award answers or skip requirements. Existing completed clues do not become locked again.
 
 The suspect briefing appears before the first suspect task. Guest backstories appear beside their names throughout the suspect section and under each diagnosis selector. These contain no diagnosis key.
 
 The app and printable HTML are generated from the Markdown files in this directory. Edit the Markdown, run `npm run build:story`, and commit the source and generated files. `npm run build:pages` regenerates the browser content automatically. Run `python scripts/export-story-pdf.py` with Python Playwright and Chromium installed to refresh the PDF. For a dependency-free alternative, open `story-print.html` and use the browser’s Print / Save as PDF command.
 
-Print `Player_Story_Packet.pdf` or `story-print.html` for players. They include the five clue chapters, suspect briefing and guest files; the ending and this guide are excluded. Hand out chapters as clues are reached. Print a single chapter from its in-app link if handing out the whole packet would reveal later discoveries too early.
+Print `Player_Story_Packet.pdf` or `story-print.html` for players. They include the five clue chapters, suspect briefing and guest files; the ending and these author notes are excluded. Players can print an individual chapter as it opens, or use the packet and read only the chapter matching their current clue. The app supplies every transition and reveals the ending automatically.
